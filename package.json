@@ -1,0 +1,17 @@
+{
+  "name": "handover",
+  "version": "0.1.04",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^2.0.2"
+  },
+  "description": ""
+}

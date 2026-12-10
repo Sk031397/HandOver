@@ -1,0 +1,40 @@
+modules:
+  jira:issuePanel:
+    - key: handover-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: large
+      title: HandOver
+      icon: resource:main;icon.svg
+  confluence:contentBylineItem:
+  - key: handover-byline
+    resource: main
+    resolver:
+      function: resolver
+    title: HandOver decisions
+    icon: resource;main;icon;svg
+    tooltip: Decisions recorded on Jira work item
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/app/dist
+permissions:
+  scopes:
+  - read:jira-work
+  - write:jira-work
+  - read:jira-user
+  - storage:app
+app:
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: true
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/5d01a171-67aa-47c9-9df5-67af4a6ce12a
