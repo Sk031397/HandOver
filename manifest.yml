@@ -1,6 +1,6 @@
 modules:
   jira:issuePanel:
-    - key: handover-issue-panel
+    - key: handover-panel
       resource: main
       resolver:
         function: resolver
@@ -15,6 +15,22 @@ modules:
     title: HandOver decisions
     icon: resource;main;icon;svg
     tooltip: Decisions recorded on Jira work item
+  rovo:agent:
+    - key: handover-agent
+      name: HandOver
+      description: Answers what was already decided
+      icon: resource;main;icon;svg
+      prompt: resource:agent;prompt.txt
+      conversationStarters:
+        - What already got decided here?
+      actions:
+        - record-decision
+        - add-open-question
+  rovo:mcp:
+    - key: handover-mcp
+      name: HandOver decisions
+      tools:
+        - record-decision
   function:
     - key: resolver
       handler: index.handler
