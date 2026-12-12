@@ -13,13 +13,13 @@ modules:
     resolver:
       function: resolver
     title: HandOver decisions
-    icon: resource;main;icon;svg
+    icon: resource:main;icon.svg
     tooltip: Decisions recorded on Jira work item
   rovo:agent:
     - key: handover-agent
       name: HandOver
       description: Answers what was already decided
-      icon: resource;main;icon;svg
+      icon: resource:main;icon.svg
       prompt: resource:agent;prompt.txt
       conversationStarters:
         - What already got decided here?
@@ -31,6 +31,39 @@ modules:
       name: HandOver decisions
       tools:
         - record-decision
+  action:
+    - key: get-review
+      name: Get Review Context
+      function: getReviewContext
+      actionVerb: Get
+      description: Returns a Jira work item's linked bried
+      inputs:
+        issueKey:
+          title: Jira work item
+          type: string
+          required: false
+          description: The Jira work
+    - key: record-decision
+      name: Record Decision
+      function: recordDecisionAction
+      actionVerb: CREATE
+      description: Record
+      inputs:
+        issueKey:
+          title: Jira work item key
+          type: string
+          required: false
+          description: The Jira work item key.
+        decision:
+          title: Decision
+          type: string
+          required: true
+          description: The decision
+        rationale:
+          title: Why
+          type: string
+          required: true
+          description: The decisions
   function:
     - key: resolver
       handler: index.handler
@@ -42,8 +75,16 @@ permissions:
   - read:jira-work
   - write:jira-work
   - read:jira-user
+  - read:page:confluence
   - storage:app
 app:
+  rovo:
+    tag: handover
+    description: Brief, decisions and open questions for a Jira work item
+    keywords:
+      - decisions
+      - Review
+      - brief
   compatibility:
     jira:
       required: true

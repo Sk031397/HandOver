@@ -1,10 +1,7 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
 import App from './App.jsx'
+import { view } from "@forge/bridge";
+import "./styles.css";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+view.theme.enable().catch(() => {});
+createRoot(document.getElementById('root')).render(<App/>)
