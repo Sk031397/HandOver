@@ -16,6 +16,13 @@ modules:
       viewportSize: large
       resolver:
         function: resolver
+  rovo:mcp:
+    - key: handover-mcp
+      name: HandOver MCP
+  rovo:agent:
+    - key: handover-agent
+      name: HandOver Agent
+      description: Jira issues 
   function:
     - key: resolver
       handler: index.handler
@@ -25,8 +32,15 @@ resources:
 permissions:
   scopes:
     - read:jira-work
+    - write:jira-work
+    - storage:app
     - read:page:confluence
+    - read:graph:issue:jira
+    - read:graph:issue-comment:jira
 app:
+  rovo:
+    tag: handover
+    description: Read only 
   runtime:
     name: nodejs24.x
     memoryMB: 256
