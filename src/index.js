@@ -18,12 +18,13 @@ function issueKeyFrom(context) {
   return key;
 }
 
-resolver.define('getReview');
-resolver.define('recordDecision');
-resolver.define('addQuestion');
-resolver.define('resolveQuestion');
-resolver.define('reopenQuestion');
-resolver.define('bylineItems');
+const user = (context) => ({ accountId: context?.accountId });
+
+resolver.define('getReview', ({ context }) => getReview(issueKeyFrom(context)));
+resolver.define('recordDecision', ({ payload, context }) => recordDecision(issueKeyFrom(context), user(context), payload));
+resolver.define('addQuestion', ({ payload, context }) => addQuestion(issueKeyFrom(context), user(context), payload));
+resolver.define('resolveQuestion', ({ payload, context }) => resolveQuestion(issueKeyFrom(context), user(context), payload));
+resolver.define('reopenQuestion', ({ payload, context }) => reopenQuestion(issueKeyFrom(context), user(context), payload));
 
 /** One round trip for first paint: pick the surface from context and load its data. */
 resolver.define('boot', async ({ context }) => {
@@ -45,12 +46,12 @@ export const handler = resolver.getDefinitions();
 
 function rovoIssueKey(payload) {
   const fromInput = typeof payload?.issueKey === 'string' ? payload.issueKey.trim().toUpperCase() : '';
-  //if (isIssueKey(fromInput)) return fromInput;
+  if (isIssueKey(fromInput)) return fromInput;
   const url = payload?.context?.jira?.url || '';
   const fromUrl = url.match(/\/browse\/([A-Z][A-Z0-9_]+-\d+)/);
   if (fromUrl) return fromUrl[1];
   const ctxKey = payload?.context?.jira?.issueKey;
-  //if (isIssueKey(String(ctxKey || ''))) return String(ctxKey);
+  if (isIssueKey(String(ctxKey || ''))) return String(ctxKey);
   return null;
 }
 

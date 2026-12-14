@@ -4,46 +4,32 @@ modules:
       title: HandOver
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
       resource: main
-      viewportSize: large
+      render: native
       resolver:
         function: resolver
   confluence:contentBylineItem:
     - key: handover-byline
       title: HandOver decisions
-      tooltip: Decisions recorded on Jira work item
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
       resource: main
-      viewportSize: large
+      render: native
       resolver:
         function: resolver
-  rovo:mcp:
-    - key: handover-mcp
-      name: HandOver MCP
-  rovo:agent:
-    - key: handover-agent
-      name: HandOver Agent
-      description: Jira issues 
   function:
     - key: resolver
       handler: index.handler
 resources:
   - key: main
-    path: static/frontend/dist
+    path: src/frontend/index.jsx
 permissions:
   scopes:
     - read:jira-work
     - write:jira-work
+    - read:jira-user
     - storage:app
     - read:page:confluence
-    - read:graph:issue:jira
-    - read:graph:issue-comment:jira
 app:
-  rovo:
-    tag: handover
-    description: Read only 
   runtime:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/5d01a171-67aa-47c9-9df5-67af4a6ce12a
-
